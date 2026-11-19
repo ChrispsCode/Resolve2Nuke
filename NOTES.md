@@ -210,6 +210,9 @@ Everything machine-specific is in `config.py`:
 - [ ] Grade LUT space from the project's timeline colour space, with a warning for unmapped spaces (see "Cameras and project colour assumptions").
 - [ ] Drop-frame timelines for playhead pick and placement.
 - [ ] Optional system-Python fallback for the Resolve connection.
+- [ ] **Edit sizing (Pan/Tilt/Zoom/Rotation/Crop) on pulled clips.** Found 2026-11-20 on TimShort decap_0020: the clip had Tilt −145 on a 3840×1606 centre-crop timeline. The crop hid it in the edit, but the template plate at clip resolution (4096×2160) came out with exactly 195 rows of black at the top. Resolve stores Tilt as a fraction of the timeline height, so it grows with the resolution (145 × 2160/1606 = 195).
+  - Template plates rendered at clip resolution should reset the kept clip's sizing in the duplicated timeline, keeping the grade and retime. Renders at timeline resolution should keep it. Setting sizing with `SetProperty` on the copy is untested.
+  - Send-back should copy the original clip's sizing onto the comp clip. As it stands, the comp of a reframed shot lands without the reframe and doesn't line up with the BRAW.
 
 ## Developer guide
 
