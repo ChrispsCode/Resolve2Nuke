@@ -527,7 +527,7 @@ try:
         def addCommand(self, name, cmd=None, **kw): calls.append(("addCommand", name, cmd))
         def addSeparator(self): pass
     nuke.menu = lambda name: FakeMenu()
-    exec(open("/home/harry/Code/Resolve2Nuke/menu.py").read(), {"__name__": "menu"})
+    exec(open("/home/harry/code/Resolve2Nuke/menu.py").read(), {"__name__": "menu"})
     names = [c[1] for c in calls if c[0] == "addCommand"]
     check("menu: pull and send commands", "Pull shot from Resolve" in names and "Send comp to Resolve" in names, names)
 
