@@ -1,9 +1,16 @@
+# Probe output (screenshots, renders)
+tests/probes/out/
+
 # Python
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
+*.pyc
 .Python
+
+# AI
+.claude
 
 # Virtual environment
 .venv/
@@ -20,19 +27,24 @@ build/
 .coverage
 htmlcov/
 
-# AI
-.claude
-
 # Mac
 .DS_Store
 .AppleDouble
 tab_stats.dat
 
+# Linux
+.directory
+
 # VSCode
 .vscode/
 
-# pyenv
+# Nuke
+*.nk~
+*.nk.bak
 
+# Synology
+@eaDir
+@eaDir/
 
 # Other
 *.dat
